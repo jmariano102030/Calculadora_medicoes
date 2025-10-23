@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora Automática</title>
+<style>
+    body { font-family: Arial; margin: 20px; }
+    input { width: 200px; margin: 5px; padding: 5px; }
+    .resultado { font-size: 18px; margin-top: 15px; }
+</style>
+</head>
+<body>
+<h2>Calculadora Automática</h2>
+
+<label>Valor a Faturar (R$):</label><br>
+<input type="number" id="campo1" step="0.01" placeholder="Digite o valor"><br>
+
+<label>Valor Projetado (R$):</label><br>
+<input type="number" id="campo2" step="0.01" placeholder="Digite o valor"><br>
+
+<div class="resultado" id="resultado"></div>
+
+<script>
+function calcularPercentual() {
+    let valor1 = parseFloat(document.getElementById('campo1').value);
+    let valor2 = parseFloat(document.getElementById('campo2').value);
+
+    if (isNaN(valor1) || isNaN(valor2) || valor2 === 0) {
+        document.getElementById('resultado').innerText = "Preencha os dois valores corretamente.";
+        return;
+    }
+
+    let soma = valor1 + valor2;
+    let percentual = (valor1 / valor2) * 100;
+    let diferenca = valor1 - valor2;
+
+    document.getElementById('resultado').innerHTML =
+        `Soma: R$ ${soma.toLocaleString('pt-BR', {minimumFractionDigits: 2})}<br>
+         Diferença: R$ ${diferenca.toLocaleString('pt-BR', {minimumFractionDigits: 2})}<br>
+         Percentual: ${percentual.toFixed(2)}%`;
+}
+
+// Atualiza automaticamente quando os valores mudam
+document.getElementById('campo1').addEventListener('input', calcularPercentual);
+document.getElementById('campo2').addEventListener('input', calcularPercentual);
+</script>
+</body>
+</html>
